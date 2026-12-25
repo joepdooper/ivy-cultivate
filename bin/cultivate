@@ -197,13 +197,7 @@ run_dev() {
 
   php_exec git config --global --add safe.directory /var/www
   php_exec git config --global --add safe.directory /var/ivy-roots
-  php_exec git config --global --add safe.directory /var/ivy-sprout
   php_exec git config --global --add safe.directory /var/ivy-cultivate
-
-  # Set up local path repository for symlinked ivy-* packages (if siblings exist)
-  if [ -d "../ivy-roots" ] || [ -d "../ivy-cultivate" ]; then
-    php_exec composer config --local repositories.ivy path '/var/ivy-*' --option symlink true --option canonical false 2>/dev/null || true
-  fi
 
   php_exec composer install
 
